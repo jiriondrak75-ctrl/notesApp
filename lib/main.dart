@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 // VS Code-inspired dark palette
-const _bg = Color(0xFF2D2D30);       // dark grey — background
+const _bg = Color(0xFF28282B);       // dark grey — background
 const _surface = Color(0xFF111111);  // near-black — header & cards
 const _surfaceVariant = Color(0xFF1E1E1E);
 const _blue = Color(0xFF0E639C);
@@ -238,7 +238,7 @@ class _NotesListPageState extends State<NotesListPage> {
                             ),
                             IconButton(
                               icon: const Icon(Icons.delete_outline),
-                              color: Colors.red,
+                              color: Colors.white,
                               onPressed: () => _confirmDelete(note),
                             ),
                           ],
@@ -251,6 +251,8 @@ class _NotesListPageState extends State<NotesListPage> {
             ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => _openNote(null),
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
         child: const Icon(Icons.add),
       ),
     );
@@ -413,7 +415,7 @@ class _BottomBar extends StatelessWidget {
     final color = Theme.of(context).colorScheme;
     return SafeArea(
       child: Container(
-        color: color.surface,
+        color: _bg,
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
         child: Row(
           children: [
@@ -422,7 +424,7 @@ class _BottomBar extends StatelessWidget {
               FloatingActionButton(
                 heroTag: 'delete',
                 onPressed: onDelete,
-                backgroundColor: Colors.red,
+                backgroundColor: Colors.black,
                 foregroundColor: Colors.white,
                 tooltip: 'Delete note',
                 child: const Icon(Icons.delete_outline),
@@ -439,8 +441,8 @@ class _BottomBar extends StatelessWidget {
               FloatingActionButton(
                 heroTag: 'mic',
                 onPressed: onMicTap,
-                backgroundColor: listening ? color.primary : color.secondaryContainer,
-                foregroundColor: listening ? color.onPrimary : color.onSecondaryContainer,
+                backgroundColor: Colors.black,
+                foregroundColor: Colors.white,
                 tooltip: listening ? 'Stop dictation' : 'Start dictation',
                 child: Icon(listening ? Icons.mic : Icons.mic_none),
               ),
@@ -451,6 +453,8 @@ class _BottomBar extends StatelessWidget {
             FloatingActionButton(
               heroTag: 'save',
               onPressed: onSave,
+              backgroundColor: Colors.black,
+              foregroundColor: Colors.white,
               tooltip: 'Save',
               child: const Icon(Icons.check),
             ),
